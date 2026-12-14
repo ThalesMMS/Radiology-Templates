@@ -16,7 +16,7 @@ Maintain radiology templates in DOCX, Markdown and TXT, or prepare a separate co
 - Python 3.8+
 - macOS or Linux shell (tested on macOS 15)
 - `python-docx`, `striprtf` (auto-installed on demand by the markdown converter)
-- Rust and Cargo for the Rust binaries and the `reports_to_llm` command
+- Rust 1.89+ and Cargo for the Rust binaries and the `reports_to_llm` command
 
 ## Usage (Python via unified entrypoint `run.py`)
 - DOCX → Markdown:

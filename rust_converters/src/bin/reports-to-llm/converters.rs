@@ -11,11 +11,14 @@ use std::sync::LazyLock;
 use zip::ZipArchive;
 
 pub fn docx(path: &Path) -> Result<String> {
+    let mut archive = ZipArchive::new(File::open(path)?).context("Cannot open DOCX archive")?;
+    // Reject inconsistent ZIP entries before either XML parser can read them.
+    archive.validate_header_consistency()?;
     // Body::text omits tables, tabs and explicit breaks. Prefer the ordered XML.
-    match document_xml(path) {
+    match document_xml(&mut archive) {
         Ok(text) if !text.trim().is_empty() => Ok(text),
         _ => {
-            let file = DocxFile::from_file(path).context("Cannot open DOCX")?;
+            let file = DocxFile::from_reader(archive.into_inner()).context("Cannot open DOCX")?;
             Ok(file
                 .parse()
                 .context("Cannot parse DOCX")?
@@ -26,8 +29,7 @@ pub fn docx(path: &Path) -> Result<String> {
     }
 }
 
-fn document_xml(path: &Path) -> Result<String> {
-    let mut archive = ZipArchive::new(File::open(path)?).context("Cannot open DOCX archive")?;
+fn document_xml(archive: &mut ZipArchive<File>) -> Result<String> {
     let xml = archive.by_name("word/document.xml")?;
     let mut reader = Reader::from_reader(BufReader::new(xml));
     let mut buffer = Vec::new();

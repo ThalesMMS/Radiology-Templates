@@ -2,7 +2,7 @@
 
 ## Prerequisites
 - Python 3.8+
-- Rust toolchain (for the Rust binaries)
+- Rust 1.89+ (for the Rust binaries)
 - macOS or Linux shell
 
 ## Install Python deps

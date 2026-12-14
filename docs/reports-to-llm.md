@@ -29,7 +29,8 @@ Paths are relative to the current working directory. To reuse an existing standa
 ## What gets written
 
 - Files are processed recursively in sorted directory order. The extension check ignores case. Word lock files beginning with `~$` are skipped. A DOCX and RTF with the same base name contribute separate reports.
-- DOCX extraction reads the document XML inside the ZIP, including paragraphs in tables, with a `docx-rust` fallback. RTF extraction handles UTF-8, Windows-1252, hex escapes, Unicode controls and common metadata groups. Other encodings and complex layouts can yield incomplete text.
+- DOCX extraction rejects inconsistent ZIP headers before reading the document XML, including paragraphs in tables, with a `docx-rust` fallback.
+- RTF extraction handles UTF-8, Windows-1252, hex escapes, Unicode controls and common metadata groups. Other encodings and complex layouts can yield incomplete text.
 - Each input document counts as one report. The converter normalizes whitespace and common Portuguese headings, including `TÉCNICA DO EXAME:`, `ASPECTOS OBSERVADOS:` and `IMPRESSÃO DIAGNÓSTICA:`. It inserts two blank lines between reports.
 - UTF-8 files are named `result_1.txt`, `result_2.txt` and so on. Each targets 50,000 lines. A longer document gets its own file and can exceed that target.
 - Use a dedicated output folder. Once at least one report converts, the command replaces numbered results and removes stale numbered files. It appends diagnostics to `log.txt`. A partial conversion writes the successful reports and returns a nonzero exit code. If no document converts, previous results remain in place.
