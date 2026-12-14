@@ -6,6 +6,11 @@ edition = "2021"
 [dependencies]
 anyhow = "1"
 docx-rust = "0.1.10"
+encoding_rs = "0.8"
+quick-xml = "0.37"
+rtf-parser = "0.1.10"
+walkdir = "2"
+zip = { version = "1", default-features = false, features = ["deflate"] }
 regex = "1"
 tempfile = "3"
 serde = { version = "1", features = ["derive"] }
@@ -34,3 +39,7 @@ path = "src/bin/generate_index.rs"
 [[bin]]
 name = "backup"
 path = "src/bin/backup.rs"
+
+[[bin]]
+name = "reports-to-llm"
+path = "src/bin/reports-to-llm/main.rs"

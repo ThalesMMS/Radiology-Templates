@@ -19,6 +19,7 @@ If you prefer not to use a virtual environment, make sure your Python installati
 ```bash
 cd rust_converters
 cargo build
+cd ..
 ```
 Binaries are placed in `rust_converters/target/debug`.
 
@@ -55,7 +56,18 @@ After building, you can run the Rust binaries directly from `rust_converters/tar
 ./backup
 ```
 
-## Validate parity
+## Prepare a local report collection
+
+From the repository root, use the bundled DOCX templates as an example input. These commands use Cargo and a separate example directory.
+
+```bash
+python run.py reports_to_llm --input-dir Templates_docx --output-dir reports_local/example
+python run.py reports_to_llm --check-output --output-dir reports_local/example
+```
+
+For your own documents, use `reports_local/docs/` and run `python run.py reports_to_llm`. Results go to `reports_local/output/`. The text may still contain identifiers. See [local report processing](docs/reports-to-llm.md) for the native Rust command, batch behavior and limitations.
+
+## Validate template parity
 From the repo root:
 ```bash
 python test_equivalence.py

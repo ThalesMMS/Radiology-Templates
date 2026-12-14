@@ -7,6 +7,7 @@ The format is based on Keep a Changelog, and this repository follows semantic ve
 ## [Unreleased]
 
 ### Added
+- Integrated `reports-to-llm` for recursive DOCX/RTF extraction, Portuguese section normalization, UTF-8 report batches, output checks and private provenance notes. Available via `python run.py reports_to_llm` and Cargo.
 - Release-preparation scaffolding: changelog, prerelease policy, release checklist, and draft release notes automation.
 
 ## [0.0.0]

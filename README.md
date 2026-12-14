@@ -1,6 +1,6 @@
-# Reports – Template Converter
+# Radiology Templates
 
-Automates round-trip conversions between DOCX, Markdown and TXT for medical report templates with consistent formatting rules.
+Maintain radiology templates in DOCX, Markdown and TXT, or prepare a separate collection of local DOCX/RTF reports for search and LLM/RAG research.
 
 ## Features
 - Ships with radiology report templates plus scripts (Python and Rust) to generate DOCX/Markdown/TXT variants.
@@ -10,11 +10,13 @@ Automates round-trip conversions between DOCX, Markdown and TXT for medical repo
 - `convert_txt_to_markdown`: converts TXT back to Markdown applying rules (first line bold, last line italic, section headers like exam technique bold).
 - `generate_index`: builds `reports_index.json` listing files in `Templates_docx`, `Templates_markdown`, and `Templates_txt`.
 - `backup`: moves any files not present in `reports_index.json` from those folders into `backup/`, preserving structure.
+- [`reports_to_llm`](docs/reports-to-llm.md): converts local reports recursively to normalized UTF-8 batches and checks the resulting text for formatting artifacts.
 
 ## Requirements
 - Python 3.8+
 - macOS or Linux shell (tested on macOS 15)
 - `python-docx`, `striprtf` (auto-installed on demand by the markdown converter)
+- Rust and Cargo for the Rust binaries and the `reports_to_llm` command
 
 ## Usage (Python via unified entrypoint `run.py`)
 - DOCX → Markdown:
@@ -59,7 +61,16 @@ Automates round-trip conversions between DOCX, Markdown and TXT for medical repo
 
 Scripts print progress and overwrite existing outputs; commit or back up generated files as needed.
 
-Tip: run `python generate_index.py` before `python backup.py` to ensure the backup check uses a fresh index.
+## Prepare local reports for search or LLM/RAG
+
+From the repository root, put DOCX and RTF files under `reports_local/docs/` or pass `--input-dir DIR`. Use a dedicated output directory. Each conversion with usable reports replaces the previous numbered results.
+
+```bash
+python run.py reports_to_llm
+python run.py reports_to_llm --check-output
+```
+
+The first command runs the Rust binary via Cargo. The second inspects existing `reports_local/output/result_*.txt` files. The default `reports_local/` tree is ignored by Git. Processing is local and does not anonymize the text or call a model. Reports and logs may contain identifiers. See the [workflow and limitations](docs/reports-to-llm.md).
 
 ## Repository Structure
 - `python_src/` – Python sources; invoke via `python run.py <command>`.
@@ -85,7 +96,7 @@ Tip: run `python generate_index.py` before `python backup.py` to ensure the back
 - Markdown parsing in `convert_to_docx.py` supports bold/italic markers and centers the first and last non-empty lines.
 - DOCX → Markdown relies on Word styles (e.g., `Heading 1`) to infer heading levels; keep templates consistent.
 - RTF parsing uses heuristics; review new outputs when adding unfamiliar RTFs.
-- Rust parity: `cargo build` inside `rust_converters/` produces binaries equivalent to the Python scripts; `python test_equivalence.py` checks output identity across all tools (including `generate_index` and `backup`).
+- `python test_equivalence.py` compares the six template tools in Python and Rust. The report preprocessing command uses the same Rust implementation from both entry points.
 
 ## Community & Support
 - Read [SUPPORT.md](SUPPORT.md) for troubleshooting guidance and a short FAQ.

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use Radiology Templates in research, cite this repository and record the commit used."
+title: "Radiology Templates"
+type: software
+authors:
+  - family-names: "Santos"
+    given-names: "Thales Matheus Mendonça"
+repository-code: "https://github.com/ThalesMMS/Radiology-Templates"
+license: MIT
+abstract: "Radiology report templates, format converters and local DOCX/RTF preprocessing for search and LLM/RAG research."
+references:
+  - type: software
+    title: "reports-to-llm"
+    authors:
+      - family-names: "Santos"
+        given-names: "Thales Matheus Mendonça"
+    repository-code: "https://github.com/ThalesMMS/reports-to-llm"
+    commit: fb06133c1811484b0bc7979e9338e1968653818f
+    version: "1.0.0"
+    license: MIT
